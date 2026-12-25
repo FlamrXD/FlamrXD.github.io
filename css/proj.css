@@ -1,0 +1,161 @@
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap');
+
+:root {
+    color-scheme: dark;
+    --md-sys-color-primary: #FFB77C;
+    --md-sys-color-on-primary: #4D2600;
+    --md-sys-color-primary-container: #6D3900;
+    --md-sys-color-on-primary-container: #FFDCC2;
+    --md-sys-color-secondary: #E3C0A5;
+    --md-sys-color-on-secondary: #422B19;
+    --md-sys-color-surface: #19120C;
+    --md-sys-color-surface-container: #261E18;
+    --md-sys-color-on-surface: #EFE0D5;
+    --md-sys-color-on-surface-variant: #D6C3B6;
+    --md-sys-color-outline: #9F8D82;
+    --md-sys-color-outline-variant: #51443B;
+    --md-ref-typeface-brand: 'Google Sans', sans-serif;
+    --md-ref-typeface-plain: 'Google Sans', sans-serif;
+}
+
+body {
+    box-sizing: border-box;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+    font-family: 'Google Sans', sans-serif;
+    background-color: var(--md-sys-color-surface);
+    color: var(--md-sys-color-on-surface);
+}
+main {
+  display: flex;
+  flex-direction: column; /* Stacks items vertically */
+  justify-content: center; /* Centers vertically */
+  align-items: center; /* Centers horizontally */
+  min-height: 95%; /* Ensures <main> fills the screen height */
+  text-align: center; /* Centers multi-line text inside elements */
+}
+h2,
+p {
+    margin: 0;
+}
+
+h2 {
+    color: var(--md-sys-color-primary);
+    margin-top: 2rem;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.card {
+    background-color: var(--md-sys-color-surface-container);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: 16px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    overflow-wrap: anywhere;
+}
+
+.card p {
+    color: var(--md-sys-color-on-surface-variant);
+    flex: 1;
+}
+
+.meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.meta span {
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+    padding: 2px 8px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.card md-filled-tonal-button {
+    align-self: flex-start;
+}
+
+.pager {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.25rem;
+    margin-top: 1.5rem;
+}
+/* Room for the fixed 64px bar, reserved before the fetch finishes */
+body {
+    padding-top: calc(64px + 1.5rem);
+}
+
+.top-app-bar {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 10;
+    height: 5%;
+    background: #261E18;
+    color: var(--md-sys-color-on-surface);
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+    border: 2px solid #ffdec1;
+
+}
+
+.top-app-bar nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 100%;
+    padding: 0 4px;
+}
+
+.top-app-bar__icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    color: inherit;
+}
+
+.top-app-bar__icon:hover {
+    background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.top-app-bar__icon:active {
+    background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.top-app-bar__icon:focus-visible {
+    outline: 3px solid var(--md-sys-color-secondary);
+    outline-offset: -3px;
+}
+
+.top-app-bar__title {
+    font: 400 1.375rem/1.75rem var(--md-ref-typeface-brand);
+}
+
+/* Material on-scroll colour change; unsupported browsers keep the flat bar */
+@supports (animation-timeline: scroll()) {
+    .top-app-bar {
+        animation: top-app-bar-scrolled linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 24px;
+    }
+
+    @keyframes top-app-bar-scrolled {
+        to { background-color: var(--md-sys-color-surface-container); }
+    }
+}

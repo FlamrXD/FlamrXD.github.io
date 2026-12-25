@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap');
+:root {
+    color-scheme: dark;
+
+    /* Material 3 dark theme, orange */
+    --md-sys-color-primary: #FFB77C;
+    --md-sys-color-on-primary: #4D2600;
+    --md-sys-color-primary-container: #6D3900;
+    --md-sys-color-on-primary-container: #FFDCC2;
+    --md-sys-color-secondary: #E3C0A5;
+    --md-sys-color-on-secondary: #422B19;
+    --md-sys-color-surface: #19120C;
+    --md-sys-color-surface-container: #261E18;
+    --md-sys-color-on-surface: #EFE0D5;
+    --md-sys-color-on-surface-variant: #D6C3B6;
+    --md-sys-color-outline: #9F8D82;
+    --md-sys-color-outline-variant: #51443B;
+    --md-ref-typeface-brand: 'Roboto', sans-serif;
+    --md-ref-typeface-plain: 'Roboto', sans-serif;
+}
+
+body {
+    box-sizing: border-box;
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 2rem 2rem 4rem;
+    position: relative;
+    font-family: 'Google Sans', sans-serif;
+    background-color: var(--md-sys-color-surface);
+    color: var(--md-sys-color-on-surface);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+footer {
+    position: absolute;
+    bottom: 1.5rem;
+}
+
+footer a {
+    color: var(--md-sys-color-primary);
+}
+
+h1, p {
+    margin: 0;
+}
+
+h1 {
+    color: var(--md-sys-color-primary);
+}
+
+p {
+    color: var(--md-sys-color-on-surface-variant);
+}
+.socials {
+  display: flex;
+  align-items: center; /* Vertically centers items of different heights */
+  gap: 16px;           /* Adds space between each item */
+}

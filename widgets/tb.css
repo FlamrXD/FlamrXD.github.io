@@ -1,0 +1,60 @@
+/* Room for the fixed 64px bar, reserved before the fetch finishes */
+body {
+    padding-top: calc(64px + 1.5rem);
+}
+
+.top-app-bar {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 10;
+    height: 64px;
+    background: var(--md-sys-color-surface);
+    color: var(--md-sys-color-on-surface);
+}
+
+.top-app-bar nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 100%;
+    padding: 0 4px;
+}
+
+.top-app-bar__icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    color: inherit;
+}
+
+.top-app-bar__icon:hover {
+    background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.top-app-bar__icon:active {
+    background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.top-app-bar__icon:focus-visible {
+    outline: 3px solid var(--md-sys-color-secondary);
+    outline-offset: -3px;
+}
+
+.top-app-bar__title {
+    font: 400 1.375rem/1.75rem var(--md-ref-typeface-brand);
+}
+
+/* Material on-scroll colour change; unsupported browsers keep the flat bar */
+@supports (animation-timeline: scroll()) {
+    .top-app-bar {
+        animation: top-app-bar-scrolled linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 24px;
+    }
+
+    @keyframes top-app-bar-scrolled {
+        to { background-color: var(--md-sys-color-surface-container); }
+    }
+}

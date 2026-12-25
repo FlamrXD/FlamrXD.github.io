@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Repositories</title>
+  <link rel="stylesheet" href="css/proj.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Icon font needed by <md-icon> -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+    <script type="importmap">
+    {
+      "imports": {
+        "@material/web/": "https://esm.run/@material/web/"
+      }
+    }
+  </script>
+    <script type="module">
+        import '@material/web/all.js';
+        import { styles as typescaleStyles } from '@material/web/typography/md-typescale-styles.js';
+
+        document.adoptedStyleSheets.push(typescaleStyles.styleSheet);
+    </script>
+    <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body>
+    <a href="/" style="text-align: center;" >Back</a>
+    <h1 style="text-align: center;">Projects</h1>
+    <h2 class="md-typescale-headline-small">📌 Main projects</h2>
+    <div id="pinned-repos" class="grid"><md-circular-progress indeterminate
+            aria-label="Loading pinned repos..."></md-circular-progress></div>
+
+    <h2 class="md-typescale-headline-small">📂 All Repositories</h2>
+    <div id="all-repos" class="grid"><md-circular-progress indeterminate
+            aria-label="Loading all repos..."></md-circular-progress></div>
+    <nav id="pager" class="pager" aria-label="Repository pages"></nav>
+
+    <script src="js/github.js">
+    </script>
+
+</body>
+
+</html>
